@@ -14,9 +14,9 @@ jobs:
       python_ver: 3.12
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: get version
@@ -33,7 +33,7 @@ jobs:
           zip -r Flow.Launcher.Plugin.HelloWorldPython.zip . -x '*.git*'
       - name: Publish
         if: success()
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: "Flow.Launcher.Plugin.HelloWorldPython.zip"
           tag_name: "v${{steps.version.outputs.prop}}"
